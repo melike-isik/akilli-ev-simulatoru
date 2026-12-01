@@ -1,13 +1,6 @@
 using System;
 using System.Collections.Generic;
 
-enum CihazTuru
-{
-    Lamba = 1,
-    Klima = 2,
-    Guvenlik = 3
-}
-
 interface IAyarlanabilir
 {
     void Ayarla(int deger);
@@ -17,14 +10,12 @@ abstract class Cihaz
 {
     public int Kimlik;
     public string Ad;
-    public CihazTuru Tur;
     public bool AcikMi;
 
-    public Cihaz(int kimlik, string ad, CihazTuru tur)
+    public Cihaz(int kimlik, string ad)
     {
         Kimlik = kimlik;
         Ad = ad;
-        Tur = tur;
         AcikMi = false;
     }
 
@@ -42,7 +33,7 @@ abstract class Cihaz
     {
         Console.WriteLine("Kimlik: " + Kimlik);
         Console.WriteLine("Ad: " + Ad);
-        Console.WriteLine("Tur: " + Tur);
+        Console.WriteLine("Tur: " + GetType().Name);
 
         if (AcikMi)
             Console.WriteLine("Durum: Acik");
@@ -56,7 +47,7 @@ class Lamba : Cihaz, IAyarlanabilir
     public int Parlaklik { get; private set; }
 
     public Lamba(int kimlik, string ad)
-        : base(kimlik, ad, CihazTuru.Lamba)
+        : base(kimlik, ad)
     {
         Parlaklik = 50;
     }
@@ -90,7 +81,7 @@ class Klima : Cihaz, IAyarlanabilir
     public int HedefSicaklik { get; private set; }
 
     public Klima(int kimlik, string ad)
-        : base(kimlik, ad, CihazTuru.Klima)
+        : base(kimlik, ad)
     {
         HedefSicaklik = 24;
     }
@@ -123,7 +114,7 @@ class Klima : Cihaz, IAyarlanabilir
 class GuvenlikSistemi : Cihaz
 {
     public GuvenlikSistemi(int kimlik, string ad)
-        : base(kimlik, ad, CihazTuru.Guvenlik)
+        : base(kimlik, ad)
     {
     }
 }
